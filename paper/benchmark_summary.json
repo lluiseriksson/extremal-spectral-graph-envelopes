@@ -1,0 +1,9 @@
+{
+  "total_checks": 299,
+  "max_kst_ratio": 0.994535519125683,
+  "max_eml_ratio": 0.6324555320336761,
+  "min_cheeger_ratio": 1.0000000000000002,
+  "max_trace_floor_ratio": 0.9999999999999987,
+  "max_kirchhoff_rel_err": 1.9984014443252818e-15,
+  "petersen_trees": 2000
+}

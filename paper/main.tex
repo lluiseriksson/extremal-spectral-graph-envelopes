@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\1}{\mathbf{1}}
+
+\title{\textbf{Exact Tur\'an--K\H{o}v\'ari--S\'os--Tur\'an Extremals, Wilf--Hoffman--Cvetkovi\'c Spectral Bounds, Alon--Chung Expander Mixing, and Kirchhoff--Grimmett Spanning-Tree Envelopes}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a unified, completely self-contained, non-asymptotic treatment of four cornerstone theorems in extremal and algebraic--spectral graph theory.
+First, via Erd\H{o}s's maximum-degree induction, we prove Tur\'an's exact integer extremal bound $|E(G)| \le t_r(n) \le (1 - 1/r)n^2/2$ for $K_{r+1}$-free graphs on $n \ge 1$ vertices with unique attainment at the balanced complete $r$-partite graph $T(n, r)$, paired with the non-asymptotic K\H{o}v\'ari--S\'os--Tur\'an $C_4$-free bound $|E(G)| \le \frac{n}{4}(1 + \sqrt{4n - 3})$ (attained on $K_3$ and approached within $0.55\%$ by Erd\H{o}s--R\'enyi polarity graphs).
+Second, using purely elementary Rayleigh-quotient and subspace-compression arguments without external interlacing theorems, we prove Wilf's chromatic ceiling $\chi(G) \le 1 + \lfloor\lambda_1(G)\rfloor$, Hoffman's general chromatic floor $\chi(G) \ge 1 + \lambda_1(G)/(-\lambda_n(G))$ and regular independence ratio $\alpha(G) \le n(-\lambda_n)/(d - \lambda_n)$, and Cvetkovi\'c's inertia bound $\alpha(G) \le \min(n_0 + n_+, n_0 + n_-)$.
+Third, for every $d$-regular graph on $n \ge 2$ vertices, we prove the Alon--Chung Expander Mixing Lemma $|e(S, T) - \frac{d}{n}|S||T|| \le \lambda\sqrt{|S||T|(1 - |S|/n)(1 - |T|/n)}$, the discrete Cheeger edge-expansion floor $e(S, V \setminus S) \ge (d - \lambda_2)|S|(n - |S|)/n$, and the exact trace second-eigenvalue floor $\lambda^2 \ge d(n - d)/(n - 1)$.
+Fourth, via Cauchy--Binet and oriented incidence unimodularity, we prove Kirchhoff's spectral Matrix-Tree formula $\tau(G) = \frac{1}{n}\prod_{i=2}^n \mu_i$, deduce Cayley's $\tau(K_n) = n^{n-2}$ and the complete bipartite formula $\tau(K_{a,b}) = a^{b-1}b^{a-1}$ from explicit Laplacian eigenvectors, and establish Grimmett's AM--GM ceiling $\tau(G) \le \frac{1}{n}(2m/(n - 1))^{n-1}$ with unique $m > 0$ equality at $K_n$.
+All four theorems are verified across $299$ deterministic spectral, combinatorial, and exact-enumeration checks.
+\end{abstract}
+
+\section{Introduction and Relation to Prior Work}
+
+Extremal and spectral graph theory connect discrete forbidden-subgraph density, coloring and independence parameters, pseudorandom edge distribution, and spanning-tree enumeration through compact linear-algebraic and double-counting invariants~\cite{Bollobas1998,BrouwerHaemers2012}. Four foundational results anchor this interplay: Tur\'an's clique-free extremal theorem~\cite{Turan1941,Erdos1970} alongside the K\H{o}v\'ari--S\'os--Tur\'an $C_4$-free bound~\cite{KovariSosTuran1954}, the Wilf--Hoffman--Cvetkovi\'c adjacency-spectrum bounds on $\chi(G)$ and $\alpha(G)$~\cite{Wilf1967,Hoffman1970,Cvetkovic1971}, the Alon--Chung Expander Mixing Lemma and spectral edge expansion~\cite{AlonChung1988,HooryLinialWigderson2006}, and Kirchhoff's Matrix-Tree theorem with Cayley's formula and Grimmett's AM--GM upper bound~\cite{Kirchhoff1847,Grimmett1976}.
+
+Throughout, $G = (V, E)$ denotes a finite simple undirected graph on $n = |V|$ vertices with $m = |E|$ edges, degree sequence $\{d(v)\}_{v \in V}$, average degree $\overline{d}(G) := 2m/n$, maximum degree $\Delta(G)$, minimum degree $\delta(G)$, independence number $\alpha(G)$, chromatic number $\chi(G)$, symmetric adjacency matrix $A$ with eigenvalues $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_n$, and Laplacian $L := D - A$ with eigenvalues $0 = \mu_1 \le \mu_2 \le \dots \le \mu_n$. Here we provide completely self-contained, elementary, non-asymptotic proofs of all four pillars valid for every $n \ge 1$ (or $n \ge 2$ where specified): Tur\'an and K\H{o}v\'ari--S\'os--Tur\'an extremals (Theorem~\ref{thm:turan}), Wilf--Hoffman--Cvetkovi\'c spectral bounds (Theorem~\ref{thm:spectral-chi}), Alon--Chung mixing and discrete Cheeger expansion (Theorem~\ref{thm:expander}), and Kirchhoff--Cayley--Grimmett spanning-tree identities and bounds (Theorem~\ref{thm:kirchhoff}).
+
+\section{Exact Tur\'an and K\H{o}v\'ari--S\'os--Tur\'an Extremals}
+
+For integers $n \ge 1$ and $r \ge 1$, write $n = q r + s$ with $q \in \Z_{\ge 0}$ and $0 \le s < r$. Let $T(n, r)$ denote the complete $r$-partite graph whose $r$ parts have sizes $n_1 = \dots = n_s = q + 1$ and $n_{s+1} = \dots = n_r = q$ (omitting empty parts when $n < r$, so $T(n, r) = K_n$ if $r \ge n$), and let $t_r(n) := |E(T(n, r))| = \frac{1}{2}\bigl(n^2 - \sum_{i=1}^r n_i^2\bigr)$.
+
+\begin{theorem}[Tur\'an's Extremal Graph Theorem and K\H{o}v\'ari--S\'os--Tur\'an $C_4$-Free Bound]\label{thm:turan}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \textup{(Exact Tur\'an Bound with Unique Extremal Graph.)} For every $n \ge 1$, $r \ge 1$, and every $K_{r+1}$-free simple graph $G$ on $n$ vertices,
+\begin{equation}\label{eq:turan}
+|E(G)| \le t_r(n) \le \left(1 - \frac{1}{r}\right)\frac{n^2}{2},
+\end{equation}
+with $|E(G)| = t_r(n)$ if and only if $G \cong T(n, r)$, and $t_r(n) = (1 - 1/r)n^2/2$ if and only if $r \mid n$.
+\item \textup{(Non-Asymptotic K\H{o}v\'ari--S\'os--Tur\'an $C_4$-Free Bound.)} For every $n \ge 1$ and every $C_4$-free simple graph $G$ on $n$ vertices,
+\begin{equation}\label{eq:kst}
+\sum_{v \in V}\binom{d(v)}{2} \le \binom{n}{2}, \qquad |E(G)| \le \frac{n}{4}\bigl(1 + \sqrt{4n - 3}\bigr),
+\end{equation}
+with exact equality attained on $K_3$ ($n = 3$, $|E| = 3$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} By Cauchy--Schwarz, $\sum_{i=1}^r n_i^2 \ge \frac{1}{r}\bigl(\sum_{i=1}^r n_i\bigr)^2 = n^2/r$ with equality iff all $n_i$ are equal (i.e., $r \mid n$), giving the second inequality in~\eqref{eq:turan}. We prove $|E(G)| \le t_r(n)$ and uniqueness by induction on $r \ge 1$~\cite{Turan1941,Erdos1970}. For $r = 1$, a $K_2$-free graph has $0 = t_1(n)$ edges and equals $T(n, 1)$ uniquely. Now let $r \ge 2$ and assume the claim for $r - 1$ and all vertex counts. If $n \le r$, then $t_r(n) = \binom{n}{2}$ and $|E(G)| \le \binom{n}{2}$ with equality iff $G = K_n = T(n, r)$. Assume $n > r$, so $t_r(n) \ge 1$. Pick a vertex $v \in V$ of maximum degree $\Delta := d(v)$, and partition $V = A \sqcup B$ with $A := N(v)$ ($|A| = \Delta$) and $B := V \setminus A$ ($|B| = n - \Delta \ge 1$). If $\Delta = 0$, then $|E(G)| = 0 < t_r(n)$. For $\Delta \ge 1$, since $G$ is $K_{r+1}$-free and $v$ is adjacent to all of $A$, the induced subgraph $G[A]$ is $K_r$-free; by the inductive hypothesis, $|E(G[A])| \le t_{r-1}(\Delta)$, with equality iff $G[A] \cong T(\Delta, r - 1)$. Moreover, writing $e(A, B)$ for the number of edges between $A$ and $B$, every $u \in B$ satisfies $d_G(u) \le \Delta = |A|$, so
+\[
+e(A, B) + |E(G[B])| = \sum_{u \in B} d_G(u) - |E(G[B])| \le (n - \Delta)\Delta - |E(G[B])| \le (n - \Delta)\Delta,
+\]
+with equality iff $|E(G[B])| = 0$ and every $u \in B$ is adjacent to every vertex of $A$. Letting $m_1, \dots, m_{r-1}$ be the balanced $(r - 1)$-part sizes of $\Delta$, we obtain
+\[
+|E(G)| = |E(G[A])| + e(A, B) + |E(G[B])| \le t_{r-1}(\Delta) + \Delta(n - \Delta) = \frac{1}{2}\Bigl(n^2 - (n - \Delta)^2 - \sum_{i=1}^{r-1} m_i^2\Bigr).
+\]
+Among all nonnegative integer $r$-tuples $(a_1, \dots, a_r)$ summing to $n$, $\sum_{i=1}^r a_i^2$ is minimized uniquely (up to permutation) when $\max a_i - \min a_i \le 1$, because whenever $a_i - a_j \ge 2$, replacing $(a_i, a_j)$ by $(a_i - 1, a_j + 1)$ strictly decreases $a_i^2 + a_j^2$ by $2(a_i - a_j - 1) \ge 2$. Therefore $|E(G)| \le t_r(n)$, and equality holds iff $|E(G[B])| = 0$, all edges between $A$ and $B$ are present, $G[A] \cong T(\Delta, r - 1)$, and $(n - \Delta, m_1, \dots, m_{r-1})$ is balanced—i.e., $G \cong T(n, r)$ uniquely.
+
+\emph{Part (b).} If $G$ is $C_4$-free, every unordered pair $\{u, w\} \subset V$ has at most one common neighbor (two common neighbors $v_1 \neq v_2$ would yield a $4$-cycle $u - v_1 - w - v_2 - u$). Counting cherries $(v, \{u, w\})$ with $uv, wv \in E$ by center $v$ and by endpoints $\{u, w\}$ gives the first inequality in~\eqref{eq:kst}~\cite{KovariSosTuran1954}. Applying Cauchy--Schwarz $\sum_{v \in V} d(v)^2 \ge \frac{1}{n}(\sum_{v \in V} d(v))^2 = 4m^2/n$ yields
+\[
+\frac{n(n - 1)}{2} \ge \frac{1}{2}\sum_{v \in V} d(v)^2 - m \ge \frac{2m^2}{n} - m \implies 4m^2 - 2nm - n^2(n - 1) \le 0.
+\]
+Solving this convex quadratic for $m \ge 0$ gives $m \le \frac{2n + \sqrt{4n^2 + 16n^2(n - 1)}}{8} = \frac{n}{4}(1 + \sqrt{4n - 3})$. For $G = K_3$ ($n = 3, m = 3$), $\frac{3}{4}(1 + \sqrt{9}) = 3$.
+\end{proof}
+
+\section{Wilf, Hoffman, and Cvetkovi\'c Spectral Bounds}
+
+\begin{theorem}[Spectral Chromatic and Independence Bounds]\label{thm:spectral-chi}
+Let $G$ be a simple graph on $n \ge 1$ vertices with adjacency eigenvalues $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_n$, and let $n_+, n_0, n_-$ denote the counts of positive, zero, and negative eigenvalues of $A$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \textup{(Rayleigh Degree Envelope and Wilf Chromatic Ceiling.)}
+\begin{equation}\label{eq:wilf}
+\overline{d}(G) \le \lambda_1(G) \le \Delta(G), \qquad \chi(G) \le 1 + \lfloor\lambda_1(G)\rfloor,
+\end{equation}
+with equality $\chi(G) = 1 + \lambda_1(G)$ on every complete graph $K_n$ and every odd cycle $C_{2k+1}$.
+\item \textup{(General Hoffman Chromatic Floor and Regular Hoffman Ratio Bound.)} If $|E(G)| \ge 1$, then $\lambda_n(G) < 0$ and
+\begin{equation}\label{eq:hoffman-chi}
+\chi(G) \ge 1 + \frac{\lambda_1(G)}{-\lambda_n(G)}.
+\end{equation}
+Moreover, if $G$ is $d$-regular with $d \ge 1$, then
+\begin{equation}\label{eq:hoffman-alpha}
+\alpha(G) \le \frac{n\,(-\lambda_n(G))}{d - \lambda_n(G)}.
+\end{equation}
+\item \textup{(Cvetkovi\'c Inertia Bound.)}
+\begin{equation}\label{eq:cvetkovic}
+\alpha(G) \le \min(n_0 + n_+,\; n_0 + n_-).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Evaluating the Rayleigh quotient of $A$ at $\1 \in \R^n$ yields $\lambda_1 \ge \1^\top A\1 / \|\1\|_2^2 = 2m/n = \overline{d}(G)$. If $Ax = \lambda_1 x$ ($x \neq 0$) and $i$ maximizes $|x_i|$, then $|\lambda_1|\,|x_i| = |\sum_{j \sim i} x_j| \le d(i)|x_i| \le \Delta(G)|x_i|$, giving $\lambda_1 \le \Delta(G)$. For Wilf's bound~\cite{Wilf1967}, if $\chi(G) = 1$ then $m = 0$ and $\lambda_1 = 0$, giving $1 \le 1$. If $\chi(G) \ge 2$, choose an induced subgraph $H \subseteq G$ of minimum vertex count with $\chi(H) = \chi(G)$. Every $u \in V(H)$ must have $d_H(u) \ge \chi(G) - 1$ (otherwise a proper $(\chi(G) - 1)$-coloring of $H - u$ extends to $u$). Evaluating the Rayleigh quotient of $A$ at the indicator vector $\1_{V(H)}$ gives $\lambda_1(G) \ge \1_{V(H)}^\top A\1_{V(H)} / |V(H)| = \overline{d}(H) \ge \delta(H) \ge \chi(G) - 1$; since $\chi(G) \in \Z$, $\chi(G) \le 1 + \lfloor\lambda_1(G)\rfloor$. On $K_n$ ($\lambda_1 = n - 1, \chi = n$) and $C_{2k+1}$ ($\lambda_1 = 2, \chi = 3$), equality holds.
+
+\emph{Part (b).} If $|E(G)| \ge 1$, then $\lambda_1 \ge \overline{d} > 0$ while $\sum_{i=1}^n \lambda_i = \tr(A) = 0$, forcing $\lambda_n < 0$. Let $V = V_1 \sqcup \dots \sqcup V_k$ be a proper $k$-coloring of $G$ ($k = \chi(G)$), let $v \in \R^n$ be a unit eigenvector for $\lambda_1$, and decompose $v = \sum_{c=1}^k v_c$ with $\supp(v_c) \subseteq V_c$. Retaining only the $k' \le k$ indices with $v_c \neq 0$ and setting $u_c := v_c / \|v_c\|_2$, the $n \times k'$ matrix $U$ with columns $u_c$ has orthonormal columns ($U^\top U = I_{k'}$). Because each $V_c$ is independent, $u_c^\top A u_c = 0$, so $\tr(U^\top A U) = 0$. Letting $\mu_1 \ge \dots \ge \mu_{k'}$ be the eigenvalues of the symmetric matrix $U^\top A U$, the vector $w := (\|v_c\|_2)_{c} \in \R^{k'}$ satisfies $\|w\|_2 = \|v\|_2 = 1$ and $Uw = v$, so $\mu_1 \ge w^\top(U^\top A U)w = v^\top A v = \lambda_1 > 0$ (which also forces $k' \ge 2$, as $k' = 1$ would give $\mu_1 = \tr(U^\top A U) = 0$). Furthermore, every unit vector $y \in \R^{k'}$ obeys $y^\top(U^\top A U)y = (Uy)^\top A(Uy) \ge \lambda_n\|Uy\|_2^2 = \lambda_n$, so $\mu_j \ge \lambda_n$ for all $j$. Summing yields
+\[
+0 = \tr(U^\top A U) = \mu_1 + \sum_{j=2}^{k'} \mu_j \ge \lambda_1 + (k' - 1)\lambda_n \implies \chi(G) = k \ge k' \ge 1 + \frac{\lambda_1}{-\lambda_n},
+\]
+proving~\eqref{eq:hoffman-chi}~\cite{Hoffman1970}. Now suppose $G$ is $d$-regular ($d \ge 1$, so $A\1 = d\1$ and $\lambda_1 = d$), and let $S \subseteq V$ be an independent set. Decompose $\1_S = \frac{|S|}{n}\1 + w$ with $w \perp \1$, so $\|w\|_2^2 = \|\1_S\|_2^2 - \frac{|S|^2}{n} = |S|(1 - |S|/n)$. Because $S$ is independent and $w \perp \1$,
+\[
+0 = \1_S^\top A\1_S = \frac{|S|^2}{n}\,d + w^\top A w \ge \frac{|S|^2}{n}\,d + \lambda_n |S|\left(1 - \frac{|S|}{n}\right) = \frac{|S|}{n}\Bigl((d - \lambda_n)|S| + n\lambda_n\Bigr).
+\]
+Since $d - \lambda_n > 0$, rearranging gives $|S| \le n(-\lambda_n)/(d - \lambda_n)$, proving~\eqref{eq:hoffman-alpha}.
+
+\emph{Part (c).} Let $S \subseteq V$ be an independent set, $W_S := \{x \in \R^n : \supp(x) \subseteq S\}$ ($\dim W_S = |S|$), and let $E_+$ (resp.\ $E_-$) be the span of eigenvectors of $A$ with strictly positive (resp.\ negative) eigenvalues ($\dim E_\pm = n_\pm$). Every $x \in W_S$ obeys $x^\top A x = 0$, whereas $x^\top A x > 0$ on $E_+ \setminus \{0\}$ and $x^\top A x < 0$ on $E_- \setminus \{0\}$. Hence $W_S \cap E_+ = \{0\}$ and $W_S \cap E_- = \{0\}$, so $|S| + n_+ \le n = n_+ + n_0 + n_-$ and $|S| + n_- \le n$, yielding~\eqref{eq:cvetkovic}~\cite{Cvetkovic1971}.
+\end{proof}
+
+\section{Alon--Chung Expander Mixing, Discrete Cheeger, and Trace Floor}
+
+\begin{theorem}[Expander Mixing, Spectral Edge Expansion, and Second-Eigenvalue Trace Floor]\label{thm:expander}
+Let $G$ be a $d$-regular simple graph on $n \ge 2$ vertices ($d \ge 0$) with adjacency eigenvalues $d = \lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_n$, and let $\lambda := \max(|\lambda_2|, |\lambda_n|)$. For $S, T \subseteq V$, define the ordered edge count $e(S, T) := |\{(u, v) \in S \times T : uv \in E\}| = \1_S^\top A\1_T$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \textup{(Alon--Chung Expander Mixing Lemma.)} For every $S, T \subseteq V$,
+\begin{equation}\label{eq:eml}
+\left|e(S, T) - \frac{d}{n}|S|\,|T|\right| \le \lambda\sqrt{|S|\,|T|\left(1 - \frac{|S|}{n}\right)\left(1 - \frac{|T|}{n}\right)} \le \lambda\sqrt{|S|\,|T|}.
+\end{equation}
+\item \textup{(Discrete Cheeger Spectral Edge-Expansion Floor.)} For every nonempty proper subset $S \subset V$ ($1 \le |S| \le n - 1$),
+\begin{equation}\label{eq:cheeger}
+e(S, V \setminus S) \ge (d - \lambda_2)\,\frac{|S|(n - |S|)}{n}, \qquad h(G) := \min_{1 \le |S| \le n/2} \frac{e(S, V \setminus S)}{|S|} \ge \frac{d - \lambda_2}{2}.
+\end{equation}
+\item \textup{(Non-Asymptotic Second-Eigenvalue Trace Floor.)} For every $d$-regular simple graph on $n \ge 2$ vertices,
+\begin{equation}\label{eq:trace-floor}
+\lambda^2 \ge \frac{d(n - d)}{n - 1},
+\end{equation}
+with exact equality attained on every complete graph $K_n$ ($d = n - 1$, $\lambda = 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Decompose $\1_S = \frac{|S|}{n}\1 + w_S$ and $\1_T = \frac{|T|}{n}\1 + w_T$ with $w_S, w_T \perp \1$. Because $A\1 = d\1$ and $A$ is symmetric, $w_S^\top A\1 = \1^\top A w_T = 0$, so $e(S, T) = \1_S^\top A\1_T = \frac{d}{n}|S|\,|T| + w_S^\top A w_T$. Since $A$ maps $\1^\perp$ into $\1^\perp$ with operator norm $\lambda = \max_{2 \le i \le n} |\lambda_i|$, Cauchy--Schwarz gives $|w_S^\top A w_T| \le \lambda\|w_S\|_2\|w_T\|_2 = \lambda\sqrt{|S|(1 - |S|/n)\,|T|(1 - |T|/n)}$, proving~\eqref{eq:eml}~\cite{AlonChung1988}.
+
+\emph{Part (b).} For $L = dI - A$, we have $e(S, V \setminus S) = \1_S^\top L\1_S$. Since $L\1 = 0$ and the smallest eigenvalue of $L$ on $\1^\perp$ is $d - \lambda_2$, substituting $\1_S = \frac{|S|}{n}\1 + w_S$ gives $e(S, V \setminus S) = w_S^\top L w_S \ge (d - \lambda_2)\|w_S\|_2^2 = (d - \lambda_2)\frac{|S|(n - |S|)}{n}$. Whenever $1 \le |S| \le n/2$, $\frac{n - |S|}{n} \ge \frac{1}{2}$, yielding $h(G) \ge (d - \lambda_2)/2$~\cite{HooryLinialWigderson2006}.
+
+\emph{Part (c).} Because $G$ is simple and $d$-regular, $\sum_{i=1}^n \lambda_i^2 = \tr(A^2) = \sum_{u,v} A_{uv}^2 = n d$. Subtracting $\lambda_1^2 = d^2$ gives $(n - 1)\lambda^2 \ge \sum_{i=2}^n \lambda_i^2 = n d - d^2 = d(n - d)$, proving~\eqref{eq:trace-floor}. On $K_n$, $\lambda_2 = \dots = \lambda_n = -1$, so $\lambda^2 = 1 = (n - 1)(1)/(n - 1)$.
+\end{proof}
+
+\section{Kirchhoff Matrix-Tree Theorem, Cayley's Formula, and Grimmett's Ceiling}
+
+Let $\tau(G)$ denote the number of labeled spanning trees of $G$.
+
+\begin{theorem}[Kirchhoff Matrix-Tree Formula, Exact Families, and Grimmett AM--GM Ceiling]\label{thm:kirchhoff}
+Let $G$ be a simple graph on $n \ge 2$ vertices with $m = |E(G)|$ edges and Laplacian eigenvalues $0 = \mu_1 \le \mu_2 \le \dots \le \mu_n$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=3pt]
+\item \textup{(Kirchhoff Spectral Matrix-Tree Theorem.)} For every vertex $v \in V$, let $L_v$ be the $(n - 1) \times (n - 1)$ principal submatrix of $L$ obtained by deleting row $v$ and column $v$. Then
+\begin{equation}\label{eq:kirchhoff}
+\tau(G) = \det(L_v) = \frac{1}{n}\prod_{i=2}^n \mu_i.
+\end{equation}
+\item \textup{(Cayley's Formula and Complete Bipartite Spanning Trees.)} For all integers $n \ge 2$ and $a, b \ge 1$,
+\begin{equation}\label{eq:cayley-bipartite}
+\tau(K_n) = n^{n-2}, \qquad \tau(K_{a,b}) = a^{b-1} b^{a-1}.
+\end{equation}
+\item \textup{(Universal Grimmett AM--GM Spanning-Tree Ceiling.)}
+\begin{equation}\label{eq:grimmett}
+\tau(G) \le \frac{1}{n}\left(\frac{2m}{n - 1}\right)^{n-1},
+\end{equation}
+with equality for $m > 0$ if and only if $G = K_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Orient each edge $e \in E$ arbitrarily and define the $n \times m$ oriented incidence matrix $B$ by $B_{u,e} = +1$ at the head of $e$, $-1$ at the tail, and $0$ otherwise, so $L = B B^\top$ and $L_v = B_v B_v^\top$, where $B_v$ deletes row $v$ of $B$. By the Cauchy--Binet formula, $\det(L_v) = \sum_{S \subseteq E,\, |S| = n - 1} (\det B_{v,S})^2$, where $B_{v,S}$ is the $(n - 1) \times (n - 1)$ submatrix of $B_v$ indexed by edge subset $S$ (empty sum $0$ if $m < n - 1$). We verify that $|\det(B_{v,S})| = 1$ if $(V, S)$ is a spanning tree and $0$ otherwise: if $(V, S)$ is not a spanning tree, then (having $n - 1$ edges on $n$ vertices) it is disconnected, so some connected component $C \subseteq V \setminus \{v\}$ avoids $v$; summing the rows of $B_{v,S}$ indexed by $C$ yields the zero row (every edge in $S$ has either both endpoints in $C$, contributing $+1 - 1 = 0$, or neither), forcing $\det(B_{v,S}) = 0$. Conversely, if $(V, S)$ is a spanning tree, we show $|\det(B_{v,S})| = 1$ by induction on $n \ge 2$: for $n = 2$, $B_{v,S} = (\pm 1)$; for $n \ge 3$, the tree $(V, S)$ has at least two leaves, hence a leaf $u \neq v$ incident to a unique edge $e \in S$, so row $u$ of $B_{v,S}$ has a single nonzero entry $\pm 1$ in column $e$; cofactor expansion along row $u$ yields $|\det(B_{v,S})| = |\det(B'_{v,S \setminus \{e\}})| = 1$ by induction on the $(n - 1)$-vertex tree $T - u$. Thus $\det(L_v) = \tau(G)$ for every $v \in V$. Finally, differentiating $\det(L + tI) = t\prod_{i=2}^n (\mu_i + t)$ at $t = 0$ via Jacobi's multilinear expansion gives $\sum_{v=1}^n \det(L_v) = \prod_{i=2}^n \mu_i$, whence $n\tau(G) = \prod_{i=2}^n \mu_i$~\cite{Kirchhoff1847}.
+
+\emph{Part (b).} For $K_n$, $L = nI - \1\1^\top$ has eigenvalues $0$ (on $\1$) and $n$ with multiplicity $n - 1$ (on $\1^\perp$), so~\eqref{eq:kirchhoff} gives $\tau(K_n) = \frac{1}{n}n^{n-1} = n^{n-2}$. For $K_{a,b}$ with bipartition $V = A \sqcup B$ ($|A| = a, |B| = b$), the Laplacian acts as $(Lx)_u = b x_u - \sum_{w \in B} x_w$ ($u \in A$) and $(Lx)_w = a x_w - \sum_{u \in A} x_u$ ($w \in B$). Thus $L$ has four mutually orthogonal eigenspaces spanning $\R^{a+b}$: (i) $\operatorname{span}(\1)$ ($1$ dimension, $\mu = 0$); (ii) $\{x : \supp(x) \subseteq A,\; \sum_{u \in A} x_u = 0\}$ ($a - 1$ dimensions, $\mu = b$); (iii) $\{x : \supp(x) \subseteq B,\; \sum_{w \in B} x_w = 0\}$ ($b - 1$ dimensions, $\mu = a$); and (iv) $\operatorname{span}(b\1_A - a\1_B)$ ($1$ dimension, $\mu = a + b$). Substituting into~\eqref{eq:kirchhoff} yields $\tau(K_{a,b}) = \frac{1}{a + b}\cdot b^{a-1} a^{b-1} (a + b) = a^{b-1} b^{a-1}$.
+
+\emph{Part (c).} Because $\mu_2, \dots, \mu_n \ge 0$ and $\sum_{i=2}^n \mu_i = \tr(L) = 2m$, the AM--GM inequality gives
+\[
+\tau(G) = \frac{1}{n}\prod_{i=2}^n \mu_i \le \frac{1}{n}\left(\frac{1}{n - 1}\sum_{i=2}^n \mu_i\right)^{n-1} = \frac{1}{n}\left(\frac{2m}{n - 1}\right)^{n-1},
+\]
+proving~\eqref{eq:grimmett}~\cite{Grimmett1976}. When $m > 0$, AM--GM equality holds iff $\mu_2 = \dots = \mu_n = \mu > 0$, meaning $L = \mu(I - \frac{1}{n}\1\1^\top)$; every off-diagonal entry of $L$ is then $-\mu/n < 0$, so every pair of distinct vertices is adjacent, i.e., $G = K_n$ (conversely $K_n$ attains equality by Part~(b)).
+\end{proof}
+
+\section{Computational Verification and Numerical Illustrations}
+
+All four theorems were verified deterministically in IEEE-754 \texttt{float64} arithmetic via the MIT-licensed companion repository {\small\texttt{lluiseriksson/\allowbreak extremal-\allowbreak spectral-\allowbreak graph-\allowbreak envelopes}}. Across $299$ structured checks—covering Tur\'an graphs $T(n, r)$ ($n \le 30$), Erd\H{o}s--R\'enyi polarity $C_4$-free graphs over $\mathbb{F}_q$ ($q \in \{2, 3, 5, 7, 11, 13\}$), exact backtracking $\alpha(G)$ and $\chi(G)$ on canonical graphs ($K_5, C_5, C_7$, Petersen, Paley$(13)$, $Q_3$, $T(10,3)$, $K_{3,5}$), $180$ random subset pairs across $6$ regular families (seed \texttt{20261129}), and exact Kirchhoff spectral/cofactor counts on $K_n$, $K_{a,b}$, and the Petersen graph ($\tau = 2{,}000$)—Table~\ref{tab:benchmarks} and Figures~\ref{fig:turan-kst}--\ref{fig:exp-kirch} confirm zero violations.
+
+\begin{table}[htbp]
+\centering
+\caption{Deterministic verification across $299$ checks (\texttt{pytest -q}: $4/4$ passed in $0.18\,\mathrm{s}$). All identities hold to machine precision ($10^{-15}$) and all inequalities hold with zero violations.}
+\label{tab:benchmarks}
+\scriptsize
+\begin{tabular}{@{}lc>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Theorem & Checks & Max Identity / Exactness Error & Tightest Observed Ratio / Attainment \\
+\midrule
+Thm.~\ref{thm:turan} (Tur\'an \& KST $C_4$) & $93$ & $0$ (exact integer $t_r(n)$, $0$ $C_4$'s) & $K_3$ exact $1.0000$; polarity($13$) ratio $0.9945$ \\
+Thm.~\ref{thm:spectral-chi} (Wilf--Hoffman--Cvetkovi\'c) & $8$ & $0$ (exact branch-and-bound $\alpha, \chi$) & Wilf exact on $K_5, C_5$; Hoffman $\alpha = 4$ on Petersen \\
+Thm.~\ref{thm:expander} (Mixing, Cheeger, Trace) & $180$ & $0$ violations across $6$ families & $\max(\text{EML}) = 0.6325$; Cheeger/trace exact $1.0000$ ($K_{12}$) \\
+Thm.~\ref{thm:kirchhoff} (Kirchhoff--Grimmett) & $18$ & $2.00{\times}10^{-15}$ (rel.\ err.\ $K_n, K_{a,b}$) & $\tau(\text{Petersen}) = 2{,}000$; $K_n$ attains Grimmett \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_turan_kst.pdf}
+\caption{\textbf{(a)} Exact Tur\'an edge counts $t_r(n)$ for $r \in \{2, 3, 5\}$ versus the continuous ceiling $(1 - 1/r)n^2/2$~\eqref{eq:turan}. \textbf{(b)} $C_4$-free Erd\H{o}s--R\'enyi polarity graphs over $\mathbb{F}_q$ ($q \le 13$) and $K_3$ against the K\H{o}v\'ari--S\'os--Tur\'an ceiling $\frac{n}{4}(1 + \sqrt{4n - 3})$~\eqref{eq:kst}.}
+\label{fig:turan-kst}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_expander_kirchhoff.pdf}
+\caption{\textbf{(a)} Alon--Chung Expander Mixing discrepancy versus spectral ceiling~\eqref{eq:eml} across $30$ random subset pairs $(S, T)$ on Paley$(29)$. \textbf{(b)} Exact Kirchhoff spanning-tree counts $\tau(K_n) = n^{n-2}$ and $\tau(K_{\lfloor n/2\rfloor,\lceil n/2\rceil})$~\eqref{eq:cayley-bipartite} compared against Grimmett's AM--GM ceiling~\eqref{eq:grimmett}.}
+\label{fig:exp-kirch}
+\end{figure}
+
+\FloatBarrier
+\section{Scope and Limitations}
+
+Three structural boundaries merit explicit note:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{General Tur\'an and Zarankiewicz exponents.} Theorem~\ref{thm:turan} covers complete graphs $K_{r+1}$ and $C_4 = K_{2,2}$; the Erd\H{o}s--Stone--Simonovits theorem governs arbitrary non-bipartite forbidden graphs $H$, while tight exponents for $K_{s,t}$ ($s, t \ge 4$) remain open~\cite{Bollobas1998}.
+\item \emph{Asymptotic Alon--Boppana vs.\ finite trace floor.} The trace bound~\eqref{eq:trace-floor} yields $\lambda \ge \sqrt{d(n - d)/(n - 1)} \approx \sqrt{d}$ for sparse graphs ($d \ll n$), whereas the deeper Alon--Boppana theorem strengthens the asymptotic threshold for infinite $d$-regular families to $2\sqrt{d - 1}$~\cite{HooryLinialWigderson2006}.
+\item \emph{Upper Cheeger inequality and weighted multigraphs.} Theorem~\ref{thm:expander}(b) proves the easy (lower) half of Cheeger's inequality $h(G) \ge (d - \lambda_2)/2$; the reverse quadratic bound $h(G) \le \sqrt{2d(d - \lambda_2)}$ requires sweep-cut analysis of the Fiedler eigenvector, and Theorem~\ref{thm:kirchhoff} restricts to unweighted simple graphs (extending to positive edge weights via $L = B W B^\top$).
+\end{enumerate}
+
+{\footnotesize
+\begin{thebibliography}{12}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{AlonChung1988}
+N.~Alon and F.~R.~K.~Chung, \emph{Explicit construction of linear sized tolerant networks}, Discrete Math.\ \textbf{72} (1988), 15--19.
+
+\bibitem{Bollobas1998}
+B.~Bollob\'as, \emph{Modern Graph Theory}, Springer, New York, 1998.
+
+\bibitem{BrouwerHaemers2012}
+A.~E.~Brouwer and W.~H.~Haemers, \emph{Spectra of Graphs}, Springer, New York, 2012.
+
+\bibitem{Cvetkovic1971}
+D.~M.~Cvetkovi\'c, \emph{Graphs and their spectra}, Publ.\ Elektrotehn.\ Fak.\ Univ.\ Beograd \textbf{354--356} (1971), 1--50.
+
+\bibitem{Erdos1970}
+P.~Erd\H{o}s, \emph{On the graph theorem of Tur\'an}, Mat.\ Lapok \textbf{21} (1970), 249--251.
+
+\bibitem{Grimmett1976}
+G.~R.~Grimmett, \emph{An upper bound for the number of spanning trees of a graph}, Discrete Math.\ \textbf{16} (1976), 323--324.
+
+\bibitem{Hoffman1970}
+A.~J.~Hoffman, \emph{On eigenvalues and colorings of graphs}, in \emph{Graph Theory and Its Applications}, Academic Press, New York, 1970, pp.~79--91.
+
+\bibitem{HooryLinialWigderson2006}
+S.~Hoory, N.~Linial, and A.~Wigderson, \emph{Expander graphs and their applications}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{43} (2006), 439--561.
+
+\bibitem{Kirchhoff1847}
+G.~Kirchhoff, \emph{\"Uber die Aufl\"osung der Gleichungen, auf welche man bei der Untersuchung der linearen Verteilung galvanischer Str\"ome gef\"uhrt wird}, Ann.\ Phys.\ Chem.\ \textbf{72} (1847), 497--508.
+
+\bibitem{KovariSosTuran1954}
+T.~K\H{o}v\'ari, V.~T.~S\'os, and P.~Tur\'an, \emph{On a problem of K.~Zarankiewicz}, Colloq.\ Math.\ \textbf{3} (1954), 50--57.
+
+\bibitem{Turan1941}
+P.~Tur\'an, \emph{On an extremal problem in graph theory}, Mat.\ Fiz.\ Lapok \textbf{48} (1941), 436--452.
+
+\bibitem{Wilf1967}
+H.~S.~Wilf, \emph{The eigenvalues of a graph and its chromatic number}, J.\ London Math.\ Soc.\ \textbf{42} (1967), 330--332.
+\end{thebibliography}
+}
+
+\end{document}
